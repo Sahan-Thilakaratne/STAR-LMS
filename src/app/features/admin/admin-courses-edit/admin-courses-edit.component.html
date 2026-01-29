@@ -1,0 +1,71 @@
+<div class="course-container">
+    <form [formGroup]="courseForm" class="course-adding-form">
+        <h2 class="welcome-header">Edit a course</h2>
+
+        <!--course name-->
+        <div class="form-group">
+            <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+                <input id="courseNameInput" matTooltip="Course Name" matInput placeholder="Course Name" formControlName="courseNameCtr"
+                    autocomplete="Course Name" type="text" />
+                    <mat-error *ngIf="courseForm.controls['courseNameCtr'].hasError('required')">
+                        Course name is <strong>required</strong>
+                    </mat-error>
+            </mat-form-field>
+        </div>
+
+        <!--description-->
+        <div class="form-group">
+            <mat-form-field appearance="outline" id="mat-desc-input" style="width: 100%; margin-bottom: 25px;">
+                <textarea id="descriptionInput" matTooltip="Description" matInput placeholder="Description" formControlName="descriptionCtr"     
+                type="text" autocomplete="Description" ></textarea>
+                <mat-error *ngIf="courseForm.controls['descriptionCtr'].hasError('required')">
+                    Description is <strong>required</strong>
+                </mat-error>
+            </mat-form-field>
+            
+        </div>
+
+        <div class="form-group">
+            <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+                <input id="prereqInput"  matTooltip="Prerequisites" matInput placeholder="Prerequisites" formControlName="prereqCtr"
+                    type="text" autocomplete="Prerequisites" />
+            </mat-form-field>
+        </div>
+
+        <div class="form-group">
+            <select id="dropdown" [value]="selectedValue" matTooltip="Course Category" (change)="onDropDownChange($event)">
+                <option *ngFor="let option of dropdownOptions" [value]="option.category_id" [selected]="option.category_id===selectedValue">
+                {{ option.category_name }}
+                </option>
+            </select>
+        </div>
+
+        <!--previous image-->
+    <div class="upload-button" 
+        [class.preview]="previewUrl">
+        <img id="imagePreviewOld" class="img-prop" src=""/>
+        <label for="imagePreviewOld">
+            Current Image
+        </label>
+    </div>
+
+        <!--upload image-->
+        <div class="upload-button" 
+            [class.preview]="previewUrl" (click)="triggerFileInput()">
+            <input type="file" id="imageUpload" accept="image/*" (change)="onImageSelected($event)" formControlName="imageCtr" hidden />
+            <label for="imageUpload">
+                {{ previewUrl ? 'Change Image' : 'Replace Image' }}
+            </label>
+            <img id="imagePreview" class="img-prop" src=""/>
+           
+        </div>
+
+        <!--add button-->
+        <div class="button-container">
+            <button mat-raised-button color="primary" [disabled]="courseForm.invalid || loading" (click)="updateCourse()"
+                class="add-course-button">
+                Update Course
+            </button>
+        </div>
+    </form>
+</div>

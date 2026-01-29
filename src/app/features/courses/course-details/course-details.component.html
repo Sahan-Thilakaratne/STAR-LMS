@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
+
+<div class="breadcrumb-container">
+  LMS > Category > Courses > {{ courseName }} Details
+</div>
+
+<div class="course-detail-wrapper">
+  
+  <div class="course-content">
+    <h1 class="course-title">{{ courseName }}</h1>
+    <p class="course-description">
+      {{ courseDes }}
+    </p>
+    
+    <div class="course-rating">
+      <span class="stars">
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star"></i>
+        <i class="fa fa-star-half-alt"></i>
+      </span>
+      <span class="reviews">10 Reviews</span>
+    </div>
+    
+  </div>
+  <div class="course-image-container">
+    <img src="../../../../assets/detail2.png" alt="image" class="course-image">
+  </div>  
+</div>
+<div class="course-detail-wrapper">
+  <div class="course-actions">
+    <button *ngIf="!isEnrolled" class="btn-primary" (click)="onEnrollClick()">Enroll Course</button>
+    <button *ngIf="isEnrolled" class="btn-primary" (click)="onClickNavigate()">Continue Course</button>
+  </div>
+</div>
+

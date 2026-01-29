@@ -1,0 +1,59 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
+
+<h1 style="text-align: center; color: #1C768E; font-family: Alexandria; font-weight: 400;">
+  CATEGORY MANAGEMENT
+</h1><br>
+
+<div class="custom-search-container">
+  <input 
+    type="text" 
+    class="custom-search-box" 
+    placeholder="     Search Categories..." 
+    [(ngModel)]="searchQuery"
+  >
+  <span class="custom-search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+</div>
+
+<div class="controls-container">
+  <button class="btn-add-category" (click)="addNewCategory()">Add New Category</button>
+</div>
+
+<div class="table-container">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Category ID</th>
+        <th>Category Name</th>
+        <th>Image</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let category of filteredData">
+        <td>{{ category.category_id }}</td>
+        <td>{{ category.category_name }}</td>
+        <td>
+          <img [src]="uploadUrl + category.image_url" alt="Category Image" width="50" height="50">
+        </td>
+        <td>
+          <span [ngClass]="{'active': category.Status === 1, 'inactive': category.Status === 0}">
+            {{ category.Status === 1 ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td>
+          <div class="action-buttons">
+            <button (click)="updateCategory(category)" class="btn-update">Update</button>
+            <button *ngIf="category.Status === 1" (click)="changeStatus(category, 0)" class="btn-inactive">Set Inactive</button>
+            <button *ngIf="category.Status === 0" (click)="changeStatus(category, 1)" class="btn-active">Set Active</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

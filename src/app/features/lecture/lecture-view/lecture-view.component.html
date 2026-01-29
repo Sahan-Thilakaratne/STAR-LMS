@@ -1,0 +1,134 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<div #topPage></div>
+<div class="container">
+    <!-- Sidebar Section -->
+    <div [ngClass]="{ collapsed: isSidebarCollapsed }" class="sidebar">
+        <button class="toggle-btn" (click)="toggleSidebar()">
+            <i class="fas" [ngClass]="{ 'fa-chevron-left': !isSidebarCollapsed, 'fa-chevron-right': isSidebarCollapsed }"></i>
+        </button>
+        <h2 *ngIf="!isSidebarCollapsed">Modules</h2>
+        <ul class="module-list">
+            <li
+                    *ngFor="let module of modules; let i = index"
+                    [class.completed]="module.completed"
+                    (click)="selectModule(i)"
+            >
+                <span *ngIf="isSidebarCollapsed">{{ i + 1 }}</span>
+                <span *ngIf="!isSidebarCollapsed">
+          {{ module.title }}
+                    <i
+                            class="fas"
+                            [ngClass]="{
+              'fa-check-circle': module.completed,
+              'fa-circle': !module.completed
+            }"
+                    ></i>
+
+        </span>
+            </li>
+        </ul>
+        <button
+                class="exam-start-btn"
+                [ngClass]="{ 'green-exam-btn': isCompleted }"
+                (click)="startExam()"
+        >
+            Start Exam
+        </button>
+
+
+    </div>
+
+    <!-- Main Content Section -->
+    <div class="main-content">
+        <div *ngIf="isLoading" class="loading">Loading course materials...</div>
+        <div *ngIf="!isLoading">
+            <div class="video-header">
+                <h1 class="video-title">{{ modules[currentModuleIndex].title }}</h1>
+            </div>
+
+            <div *ngIf="modules[currentModuleIndex].videoUrl" class="video-container">
+                <iframe
+                        [src]="(modules[currentModuleIndex].videoUrl || '') | safeUrl"
+                        frameborder="0"
+                        allowfullscreen
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                ></iframe>
+            </div>
+
+            <div class="video-description">
+                <p>{{ modules[currentModuleIndex].description }}</p>
+            </div>
+
+            <!-- Conditionally show PDF viewer -->
+            <div *ngIf="modules[currentModuleIndex].pdf" class="pdf-container">
+                <!-- Show PDF iframe on larger screens -->
+                <div *ngIf="!isMobileView" class="pdf-viewer">
+                    <h3 class="pdf-title">Lecture Notes</h3>
+                    <iframe
+                            [src]="(modules[currentModuleIndex].pdf || '') | safeUrl"
+                            width="100%"
+                            height="100%"
+                            frameborder="0"
+                    ></iframe>
+                </div>
+
+                <!-- Show Download Button on Mobile -->
+                <div *ngIf="isMobileView" class="pdf-download">
+                    <h3 class="pdf-title">Lecture Notes</h3>
+                    <button (click)="downloadPdf()" class="download-btn">
+                        Download Lecture PDF
+                    </button>
+                </div>
+            </div>
+
+            <button
+                    class="complete-btn"
+                    *ngIf="!modules[currentModuleIndex].completed && currentModuleIndex < modules.length - 1"
+                    (click)="markAsComplete(modules[currentModuleIndex].lectureId)"
+            >
+                Mark as Complete
+            </button>
+
+            <button
+                    class="next-btn"
+                    *ngIf="modules[currentModuleIndex].completed && currentModuleIndex < modules.length - 1"
+                    (click)="goToNextLecture()"
+            >
+                Next Lecture
+            </button>
+
+            <!-- Last lecture -->
+            <div *ngIf="currentModuleIndex === modules.length - 1">
+                <!-- If exam not attempted -->
+                <button
+                        *ngIf="!examAttempted"
+                        class="exam-start-btn"
+                        [ngClass]="{ 'completed': isCompleted }"
+                        (click)="startExam()"
+                >
+                    Start Final Exam
+                </button>
+
+                <!-- If exam attempted but not passed -->
+                <button
+                        *ngIf="examAttempted && !examPassed"
+                        class="exam-start-btn"
+                        [ngClass]="{ 'completed': isCompleted }"
+                        (click)="startExam()"
+                >
+                    Retry Exam
+                </button>
+
+                <!-- If exam passed -->
+                <button
+                    *ngIf="examPassed"
+                    class="complete-course-btn"
+                    (click)="completeCourse(modules[currentModuleIndex].lectureId)"
+                >
+                    Complete Course
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

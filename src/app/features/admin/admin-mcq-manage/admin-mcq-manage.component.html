@@ -1,0 +1,37 @@
+<div class="dialog-container">
+    <!-- Header with close button -->
+    <div class="dialog-header">
+        <h2>Add New MCQ</h2>
+        <button mat-icon-button (click)="dialogRef.close()" aria-label="Close">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <!-- Scrollable Form Container -->
+    <div class="form-scroll">
+        <form [formGroup]="mcqForm" (ngSubmit)="submitMcq()">
+            <!-- MCQ and Answers -->
+            <mat-form-field appearance="fill" class="full-width">
+                <mat-label>MCQ Question</mat-label>
+                <textarea matInput formControlName="mcq" rows="3"></textarea>
+                <mat-error *ngIf="isFieldInvalid('mcq')">{{ getFieldError('mcq') }}</mat-error>
+            </mat-form-field>
+
+            <div *ngFor="let i of [1,2,3,4,5]">
+                <mat-form-field appearance="fill" class="full-width">
+                    <mat-label>Answer {{ i }}</mat-label>
+                    <input matInput [formControlName]="'answer' + i" />
+                </mat-form-field>
+                <mat-checkbox [formControlName]="'answer' + i + '_correct'">Mark Correct</mat-checkbox>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer buttons -->
+    <div class="dialog-footer">
+        <button mat-stroked-button color="warn" (click)="dialogRef.close()">Cancel</button>
+        <button mat-raised-button color="primary" [disabled]="isSubmitting || mcqForm.invalid" (click)="submitMcq()">
+            Submit
+        </button>
+    </div>
+</div>

@@ -1,0 +1,90 @@
+<!-- <h2 mat-dialog-title>Add New Category</h2> -->
+<!-- <mat-dialog-content>
+  <form #categoryForm="ngForm">
+    <mat-form-field class="full-width">
+      <mat-label>Category Name</mat-label>
+      <input matInput placeholder="Enter category name" [(ngModel)]="categoryName" name="categoryName" required />
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Image URL</mat-label>
+      <input matInput placeholder="Enter image URL" [(ngModel)]="imageUrl" name="imageUrl" required />
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Status</mat-label>
+      <mat-select [(ngModel)]="status" name="status" required>
+        <mat-option [value]="1">Active</mat-option>
+        <mat-option [value]="0">Inactive</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content> -->
+<!-- <mat-dialog-content>
+  <form #categoryForm="ngForm">
+    <mat-form-field class="full-width">
+      <mat-label>Category Name</mat-label>
+      <input matInput placeholder="Enter category name" [(ngModel)]="categoryName" name="categoryName" required />
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Image Upload</mat-label>
+      <input matInput placeholder="Enter image URL" [(ngModel)]="imageUrl" name="imageUrl" required />
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Status</mat-label>
+      <mat-select [(ngModel)]="status" name="status" required>
+        <mat-option [value]="1">Active</mat-option>
+        <mat-option [value]="0">Inactive</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button [mat-dialog-close]="false" (click)="onCancel()" class="cancelbtn">Cancel</button>
+  <button mat-button [mat-dialog-close]="false" color="primary" (click)="onSubmit()" class="savebtn">Save</button>
+</mat-dialog-actions> -->
+
+<div class="category-container">
+  <form [formGroup]="categoryForm" class="category-adding-form">
+      <h2 class="welcome-header">Add New Category</h2>
+
+      <!--category name-->
+      <div class="form-group">
+          <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+              <input id="categoryNameInput" matTooltip="Category Name" matInput placeholder="Category Name"
+                  formControlName="cateName" autocomplete="Category Name" type="text" />
+          </mat-form-field>
+      </div>
+
+      <!--upload image-->
+      <div class="upload-button" [class.preview]="previewUrl" (click)="triggerFileInput()">
+          <input type="file" id="imageUpload" accept="image/*" (change)="onImageSelected($event)"
+              formControlName="imageCate" hidden />
+          <label for="imageUpload">
+              {{ previewUrl ? 'Change Image' : 'Upload Image' }}
+          </label>
+          <img id="imagePreview" class="img-prop" [src]="previewUrl" *ngIf="previewUrl" />
+      </div>
+
+      <!--category status-->
+      <div class="form-group">
+          <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+              <mat-select placeholder="Select Status" formControlName="status" required>
+                  <mat-option value="1">Active</mat-option>
+                  <mat-option value="0">Inactive</mat-option>
+              </mat-select>
+          </mat-form-field>
+      </div>
+
+      <!--add button-->
+      <div class="button-container">
+          <button mat-raised-button color="primary" [disabled]="categoryForm.invalid || loading"
+              (click)="insertCategory()" class="add-category-button">
+              Add Category
+          </button>
+      </div>
+  </form>
+</div>

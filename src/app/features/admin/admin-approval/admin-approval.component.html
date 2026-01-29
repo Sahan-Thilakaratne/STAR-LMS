@@ -1,0 +1,52 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
+
+<h1 id="table-heading" style="text-align: center; color: #1C768E; font-family: Alexandria; font-weight: 400;">ADMIN
+    APPROVAL</h1>
+<div class="custom-search-container">
+    <input type="text" class="custom-search-box" placeholder="     Search Users..." [(ngModel)]="searchQuery">
+    <span class="custom-search-icon">
+        <i class="fa fa-search"></i>
+    </span>
+</div>
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>User Name</th>
+                <th>Email</th>
+                <th>User Role</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let user of filteredData">
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                    <span [ngClass]="{'User':user.role==1,'Manager':user.role===2,'Admin':user.role===3}">
+                        {{user.role==3?'Admin':user.role==2?'Manager':'User'}}
+                    </span>
+                    
+                </td>
+                <td>
+                    <span [ngClass]="{'active': user.Status === 1, 'inactive': user.Status === 0}">
+                        {{ user.Status === 1 ? 'Active' : 'Inactive' }}
+                    </span>
+                </td>
+                <td>
+                    <div class="action-buttons">
+                        <button (click)="accessEntrollment(user)" class="btn-access">Assign</button>
+                        <button *ngIf="user.Status === 1" (click)="changeStatus(user, 0)" class="btn-inactive">Set
+                            Inactive</button>
+                        <button *ngIf="user.Status === 0" (click)="changeStatus(user, 1)" class="btn-active">Set
+                            Active</button>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

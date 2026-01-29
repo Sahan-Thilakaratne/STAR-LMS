@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
+
+<h1 style="text-align: center; color: #1C768E; font-family: Alexandria; font-weight: 400;">LEARNING MANAGEMENT SYSTEM</h1><br>
+<div class="custom-search-container">
+  <input 
+    type="text" 
+    class="custom-search-box" 
+    placeholder="     Search Categories..." 
+    [(ngModel)]="searchQuery"
+  >
+  <span class="custom-search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+</div>
+
+<section class="FlexContainer">
+  <div *ngFor="let card of filteredCards" style="text-align: center;" (click)="onCardClick(card.categoryId)">
+    <img [src]="card.image">
+    <h1>{{ card.title }}</h1>
+  </div>
+</section>
+
+
+ 

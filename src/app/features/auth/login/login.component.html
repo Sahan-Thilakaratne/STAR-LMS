@@ -1,0 +1,57 @@
+<div class="login-container">
+    <form [formGroup]="loginForm" class="login-form">
+      <h2 class="welcome-header">Welcome</h2>
+  
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+          <input
+            id="userIdInput"
+            matInput
+            placeholder="User Email"
+            formControlName="userId"
+            autocomplete="username"
+            type="text"
+          />
+          <mat-error *ngIf="loginForm.controls['userId'].hasError('required')">
+            User email is <strong>required</strong>
+          </mat-error>
+        </mat-form-field>
+      </div>
+  
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+          <input
+            id="passwordInput"
+            matInput
+            placeholder="Password"
+            formControlName="password"
+            type="password"
+            autocomplete="current-password"
+          />
+          <mat-error *ngIf="loginForm.controls['password'].hasError('required')">
+            Password is <strong>required</strong>
+          </mat-error>
+        </mat-form-field>
+      </div>
+  
+      <div class="actions">
+        <p class="sign-in-label">
+          <a routerLink="/auth/signin" class="navigate-link">Sign In</a>
+        </p>
+        <a id="resetPassword" (click)="resetPassword()" class="reset-password-link">Reset Password</a>
+      </div>
+  
+      <div class="button-container">
+        <button
+          mat-raised-button
+          color="primary"
+          [disabled]="loginForm.invalid || loading"
+          (click)="login()"
+          class="login-button"
+        >
+          Login
+        </button>
+      </div>
+    </form>
+  </div>
+  

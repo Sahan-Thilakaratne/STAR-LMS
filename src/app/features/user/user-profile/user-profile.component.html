@@ -1,0 +1,43 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
+
+<h1 style="text-align: center; color: #1C768E; font-family: Alexandria; font-weight: 400;">LEARNING MANAGEMENT SYSTEM</h1><br>
+
+<div class="profile-container">
+  <!-- Top Left: Profile Avatar -->
+  <div class="profile-avatar-container">
+    <div class="profile-avatar">
+      <img src="assets/images/userImg.jpg" alt="User Avatar" />
+    </div>
+  </div>
+
+  <!-- Top Right: Profile Details -->
+  <div class="profile-details-container">
+    <div class="profile-details">
+      <h2>Profile Details</h2>
+      <p>User Name: {{ userName }}</p>
+      <p>Full Name: {{ fullName }}</p>
+      <p>Email: {{ userEmail }}</p>
+      <p>EPF: {{ epf }}</p>
+    </div>
+  </div>
+
+  <!-- Bottom Left: Profile Actions -->
+  <div class="profile-actions-container">
+    <div class="profile-actions">
+      <button class="btn btn-primary" (click)="onUpdateProfile()">
+        Edit Profile
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom Right: Feature Update -->
+  <div class="profile-feature-container">
+    <div class="profile-feature">
+      <h2>Feature Update</h2>
+      <p>Certificates & progress tracking will be available soon.</p>
+    </div>
+  </div>
+</div>

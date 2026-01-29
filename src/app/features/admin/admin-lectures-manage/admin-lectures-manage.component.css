@@ -1,0 +1,246 @@
+.controls-container {
+    text-align: right;
+    margin-bottom: 15px;
+
+  }
+  
+  .btn-add-category {
+    background-color: #1C768E;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 200px;
+    margin-right: 20px;
+  }
+  
+  .btn-add-category:hover {
+    background-color: #145a66;
+  }
+  
+  /* Container styling */
+  .table-container {
+    margin: 20px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    overflow: scroll;
+  }
+  
+  /* Table styling */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Alexandria, Arial, sans-serif;
+  }
+  
+  .data-table th,
+  .data-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+  }
+  
+  .data-table th {
+    background-color: #1C768E;
+    color: white;
+  }
+  
+  .data-table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+  
+  /* Category image styling */
+  .category-image {
+    max-width: 50px;
+    height: auto;
+    border-radius: 4px;
+  }
+  
+  /* Action buttons container */
+  .action-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .custom-search-container {
+    position: relative;
+    width: 300px; 
+    margin: 0 auto;
+    margin-bottom: 20px;
+  }
+
+  .custom-search-box {
+    width: 100%;
+    padding: 10px;
+    padding-right: 0px;
+    border: 1px solid #2AA4D5;
+    border-radius: 25px;
+    outline: none;
+    font-size: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); 
+    transition: box-shadow 0.3s ease-in-out;
+  }
+
+  .custom-search-icon {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    color: #2AA4D5; 
+    font-size: 18px; 
+    pointer-events: none; 
+  }
+
+  .truncate-cell {
+    max-width: 200px; /* Set the maximum width */
+    white-space: nowrap; /* Prevent text from wrapping */
+    overflow: hidden; /* Hide overflowing text */
+    text-overflow: ellipsis; /* Show ellipsis for truncated text */
+  }
+  
+  /* Button styling */
+  button {
+    padding: 8px 16px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 5px;
+    width: 120px;
+  }
+  
+  /* Update button styling */
+  .btn-update {
+    background-color: #4CAF50;
+    color: white;
+  }
+  
+  .btn-update:hover {
+    background-color: #45a049;
+  }
+  
+  /* Active button styling */
+  .btn-active {
+    background-color: #4CAF50;
+    color: white;
+  }
+  
+  .btn-active:hover {
+    background-color: #45a049;
+  }
+  
+  /* Inactive button styling */
+  .btn-inactive {
+    background-color: #f44336;
+    color: white;
+  }
+  
+  .btn-inactive:hover {
+    background-color: #e53935;
+  }
+  
+  /* Status colors */
+  .active {
+    background-color: #53c747;
+    color: black; 
+    font-weight: normal;
+    padding: 5px 5px;
+    font-size: 12px;
+    border-radius: 12px; 
+    display: inline-block; 
+  }
+  
+  .inactive {
+    background-color: #f8341a;
+    color: white;
+    font-weight: normal;
+    font-size: 12px;
+    padding: 5px 5px;
+    border-radius: 12px; 
+    display: inline-block;
+  }
+.mcq-table-container {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.mcq-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.mcq-data-table th,
+.mcq-data-table td {
+  border: 1px solid #ccc;
+  padding: 8px 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.mcq-data-table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+.question-cell {
+  max-width: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+
+.btn-icon {
+  padding: 4px;
+  min-width: auto;
+  height: 32px;
+  width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.btn-update,
+.btn-delete {
+  padding: 4px 8px;
+  font-size: 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-update {
+  background-color: #1976d2;
+  color: white;
+}
+
+.btn-delete {
+  background-color: #d32f2f;
+  color: white;
+}
+.mcq-data-table thead {
+  background-color: #1098c3;
+  color: #000000; /* Optional: Make header text white for contrast */
+}
+.mcq-data-table th {
+  background-color: #1C768E;
+  color: white;
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}

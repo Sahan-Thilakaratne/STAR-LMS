@@ -1,0 +1,167 @@
+.upload-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    width: 100%;
+    height: 200px;
+    margin-top: 10px;
+    border: 2px dashed #007bff;
+    border-radius: 10px;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    text-align: center;
+    position: relative;
+    background-repeat: no-repeat;
+  }
+
+  .img-prop{
+    width: auto;
+    height: 100%;
+
+  }
+
+
+  .upload-button label {
+    color: #007bff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 5px 10px;
+    border-radius: 5px;
+    pointer-events: none;
+    position: absolute;
+  }
+  
+  .upload-button.preview label {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    
+  }
+  
+  .upload-button input[type="file"] {
+    display: none;
+  }
+
+  .lecture-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 500px;
+  }
+  
+  .lecture-adding-form{
+    background: #ffffff;
+    border-radius: 8px;
+    align-items: center;
+    padding: 20px;
+    width:100%;
+    text-align: center;
+    height: 500px;
+    overflow: scroll;
+  }
+  
+  .welcome-header {
+    font-size: 34px;
+    font-weight: normal;
+    color: #0078d4;
+    margin-bottom: 20px;
+  }
+  
+  .full-width {
+    width: 100%;
+    margin-bottom: 0px;
+  }
+  .button-container {
+    margin-top: 26px;
+    padding-bottom: 30px;
+  }
+  
+  .add-lecture-button {
+    width: 80%;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #0078d4;
+  }  
+
+  #lessonNameInput, #videoUrlInput, #positionInput {
+    border-radius: 10px; 
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  #mat-desc-input{
+    height: 100px;
+  }
+
+
+
+  #descriptionInput{
+    border-radius: 10px; 
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  #lessonNameInput:focus, #videoUrlInput:focus, #positionInput:focus {
+    outline: none; 
+    border-color: #0078d4; 
+  }
+
+  #descriptionInput:focus{
+    outline: none; 
+    border-color: #0078d4; 
+  }
+  
+  #lessonNameInput::placeholder , #descriptionInput::placeholder,#videoUrlInput::placeholder, #positionInput::placeholder{
+    text-align: center; 
+    font-size: 14px; 
+  }
+  
+  ::ng-deep .mat-form-field-outline-start {
+    border-radius: 15px 0 0 15px !important;
+    min-width: 28px !important;
+  }
+  
+  ::ng-deep .mat-form-field-outline-end {
+    border-radius: 0 15px 15px 0 !important;
+    min-width: 28px !important;
+  }
+  
+  ::ng-deep .mat-form-field-appearance-outline .mat-form-field-flex {
+    padding: 10px 5px !important;
+  }
+  
+  ::ng-deep .custom-mat-form-field .mat-form-field-outline {
+    height: 50px;
+    box-sizing: border-box; 
+  }
+  
+  ::ng-deep .custom-mat-form-field .mat-form-field-flex {
+    height: 50px;
+    align-items: center; 
+  }
+  
+  ::ng-deep .custom-mat-form-field .mat-input-element {
+    font-size: 14px;
+    height: 40px;
+  }
+  
+  ::ng-deep .custom-mat-form-field.mat-focused .mat-form-field-outline {
+    border-color: #0078d4 !important;
+    border-width: 2px;
+  }
+  
+  input:-webkit-autofill,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:hover {
+    box-shadow: 0 0 0px 1000px white inset !important;
+    -webkit-text-fill-color: black !important;
+    border-radius: 10px;
+  }
+  

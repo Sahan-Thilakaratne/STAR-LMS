@@ -1,0 +1,42 @@
+<h1 id="table-heading" style="text-align: center; color: #1C768E; font-family: Alexandria; font-weight: 400;">Access Enrollment</h1>
+<!-- <div class="custom-search-container">
+    <input type="text" class="custom-search-box" placeholder="Search Users..." [(ngModel)]="searchQuery">
+    <span class="custom-search-icon">
+        <i class="fa fa-search"></i>
+    </span>
+</div> -->
+<h3 class="username">User name:
+    <span>{{data.firstname}} {{data.lastname}}</span>
+</h3>
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Course Name</th>
+                <th>Access</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let course of allCourses">
+                <td>{{ course.course_name }}</td>
+                <td>
+                    <div class="action-buttons">
+                        <mat-slide-toggle 
+                        [(ngModel)]="course.status"
+                        (change)="toggleEnrollment(course)" 
+                        [disabled]="course.disabled"
+                        [color]="course.disabled ? 'red' : 'blue'">
+                        </mat-slide-toggle>
+                        
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div class="action-buttons">
+    <button (click)="onClose()" class="btn-close">Close</button>
+    <button (click)="onSubmit()" class="btn-update">Update</button>
+</div>
+
+

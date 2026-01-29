@@ -1,0 +1,36 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
+
+<h1 style="text-align: center; color: #1C768E; font-family: Alexandria; font-weight: 400;">LEARNING MANAGEMENT SYSTEM</h1><br>
+<div class="custom-search-container">
+  <input 
+    type="text" 
+    class="custom-search-box" 
+    placeholder="     Search Courses..." 
+    [(ngModel)]="searchQuery"
+  >
+  <span class="custom-search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+</div>
+
+<h2 class="section-title">My Courses</h2>
+
+<section class="module-container">
+  <div 
+    *ngFor="let card of filteredCards" 
+    class="module-card" 
+    [ngClass]="{ 'completed-course': card.isCompleted }" 
+    (click)="onCardClick(card.courseId)"
+  >
+    <div class="module-image-container">
+      <img [src]="card.image" alt="{{ card.title }}" class="module-image" />
+    </div>
+    <div class="module-text-container">
+      <h3 class="module-title">{{ card.title }}</h3>
+      <p class="module-info">{{ card.lectureCount }} COURSES</p>
+    </div>
+  </div>
+</section>

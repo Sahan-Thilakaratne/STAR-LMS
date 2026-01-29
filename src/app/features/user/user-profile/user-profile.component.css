@@ -1,0 +1,203 @@
+/* General Styles */
+.profile-title {
+  text-align: center;
+  color: #1C768E;
+  font-family: 'Alexandria', sans-serif;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+/* Main Container using Grid for 4 parts */
+.profile-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 20px;
+  width: 700px;                /* Compact overall width */
+  margin: 50px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 25px;         /* Rounded corners per theme */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Grid Areas */
+.profile-avatar-container {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.profile-details-container {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+.profile-actions-container {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.profile-feature-container {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+
+/* Profile Avatar */
+.profile-avatar {
+  width: 180px;
+  height: 180px;
+  background-color: #f0f0f0;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.profile-avatar img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s ease;
+  max-width: 180px;
+  max-height: 180px;
+}
+
+.profile-avatar img:hover {
+  transform: scale(1.1);
+}
+
+/* Profile Actions: Button */
+.profile-actions .btn {
+  width: 150px;
+  padding: 10px;
+  font-size: 14px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+.btn-primary {
+  background: #1C768E;
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #166a7a;
+  transform: scale(1.1);
+}
+
+/* Profile Details */
+.profile-details {
+  background: #f8f8f8;
+  padding: 15px;
+  border-radius: 25px;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+.profile-details h2 {
+  font-size: 18px;
+  color: #1C768E;
+  margin-bottom: 10px;
+}
+.profile-details p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Profile Feature Update */
+.profile-feature {
+  background: #f8f8f8;
+  padding: 15px;
+  border-radius: 25px;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+.profile-feature h2 {
+  font-size: 18px;
+  color: #1C768E;
+  margin-bottom: 10px;
+}
+.profile-feature p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Responsive Adjustments */
+
+/* For tablets and below */
+@media screen and (max-width: 768px) {
+  .profile-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    padding: 20px;
+  }
+
+  .profile-avatar-container,
+  .profile-details-container,
+  .profile-actions-container,
+  .profile-feature-container {
+    text-align: center;
+    width: 100%;
+  }
+
+  /* Ensure proper order when stacking */
+  .profile-avatar-container { order: 1; }
+  .profile-details-container { order: 2; }
+  .profile-actions-container { order: 3; }
+  .profile-feature-container { order: 4; }
+  
+  .profile-avatar {
+    width: 120px;
+    height: 120px;
+  }
+  .profile-avatar img {
+    max-width: 120px;
+    max-height: 120px;
+  }
+  .profile-actions .btn {
+    width: 120px;
+  }
+  .profile-details, .profile-feature {
+    text-align: center;
+  }
+}
+
+/* For mobile phones */
+@media screen and (max-width: 480px) {
+  .profile-container {
+    width: 95%;
+    padding: 15px;
+  }
+  .profile-avatar {
+    width: 100px;
+    height: 100px;
+  }
+  .profile-avatar img {
+    max-width: 100px;
+    max-height: 100px;
+  }
+  .profile-title {
+    font-size: 20px;
+  }
+  .profile-details h2,
+  .profile-feature h2 {
+    font-size: 18px;
+  }
+  .profile-details p,
+  .profile-feature p {
+    font-size: 16px;
+  }
+  .profile-actions .btn {
+    font-size: 14px;
+    padding: 8px;
+    width: 100px;
+  }
+}

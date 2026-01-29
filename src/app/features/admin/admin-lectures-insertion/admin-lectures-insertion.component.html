@@ -1,0 +1,70 @@
+<div class="lecture-container">
+    <form [formGroup]="lectureForm" class="lecture-adding-form">
+        <h2 class="welcome-header">Add a Lecture</h2>
+
+        <!--Lesson name-->
+        <div class="form-group">
+            <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+                <input id="lessonNameInput" matInput placeholder="Lesson Name" formControlName="lessonNameCtr"
+                    autocomplete="Lesson Name" type="text" />
+                <mat-error *ngIf="lectureForm.controls['lessonNameCtr'].hasError('required')">
+                    Lesson name is <strong>required</strong>
+                </mat-error>
+            </mat-form-field>
+        </div>
+
+        <!--description-->
+        <div class="form-group">
+            <mat-form-field appearance="outline" id="mat-desc-input" style="width: 100%;">
+                <textarea id="descriptionInput" matTooltip="Description" matInput placeholder="Description" formControlName="descriptionCtr"     
+                    type="text" autocomplete="Description" ></textarea>
+                    <mat-error *ngIf="lectureForm.controls['descriptionCtr'].hasError('required')">
+                        Description is <strong>required</strong>
+                    </mat-error>
+            </mat-form-field>
+        </div>
+
+
+        <!--video url-->
+        <div class="form-group">
+            <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+                <input id="videoUrlInput" matInput placeholder="copy and paste the video link" formControlName="videoUrlCtr" (input)="checkVideo()"
+                    type="text" autocomplete="Video URL" />
+            </mat-form-field>
+        </div>
+
+           <!--position-->
+        <div class="form-group">
+            <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+                <input id="positionInput" min="{{minNumber}}" matInput placeholder="Position" formControlName="positionCtr"
+                    type="number" />
+                    <mat-error *ngIf="lectureForm.controls['positionCtr'].hasError('required')">
+                        position is <strong>required</strong>
+                    </mat-error>
+            </mat-form-field>
+        </div>
+
+        <iframe style="border: 2px solid gray; border-radius: 5px; margin-bottom: 10px; width:100%; height: auto;" id="video-player"  frameborder="0" allowfullscreen></iframe>
+
+        <!--upload image-->
+        <div class="upload-button" 
+            [class.preview]="selectedPDFFile" (click)="triggerFileInput()">
+            <input type="file" id="pdfInput" accept="application/pdf" (change)="onPDFSelected($event)" formControlName="pdfCtr" hidden />
+            <label for="pdfInput">
+                {{ selectedPDFFile ? 'Change PDF' : 'Upload PDF' }}
+            </label>
+            
+        </div>
+        <p style="color: gray;" id="pdf-name" *ngIf="selectedPDFFile">{{selectedPDFFile.name}}</p>
+  
+    
+
+        <!--add button-->
+        <div class="button-container">
+            <button mat-raised-button color="primary" [disabled]="lectureForm.invalid || loading" (click)="addLecture()"
+                class="add-lecture-button">
+                Add Lecture
+            </button>
+        </div>
+    </form>
+</div>

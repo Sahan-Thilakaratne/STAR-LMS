@@ -1,0 +1,68 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
+
+<h1 style="text-align: center; color: #1C768E; font-family: Alexandria; font-weight: 400;">
+  COURSE MANAGEMENT
+</h1><br>
+
+<div class="custom-search-container">
+  <input 
+    type="text" 
+    class="custom-search-box" 
+    placeholder="     Search Courses..." 
+    [(ngModel)]="searchQuery"
+  >
+  <span class="custom-search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+</div>
+
+<div class="controls-container">
+  <button class="btn-add-category" (click)="addNewCourse()">Add New Course</button>
+</div>
+
+<div class="table-container">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Course Name</th>
+        <th>Category</th>
+        <th>Image</th>
+        <th>Created User</th>
+        <th>Description</th>
+        <th>Update Date</th>
+        <th>Prerequisites</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let course of filteredData">
+        <td>{{ course.course_name }}</td>
+        <td>{{ course.category_name }}</td>
+        <td>
+          <img [src]="uploadUrl + course.image_url" alt="Course Image" width="50" height="50">
+        </td>
+        <td>{{ course.username }}</td>
+        <td class="truncate-cell" matTooltip="{{course.description}}">{{ course.description }}</td>
+        <td>{{ course.updateDate }}</td>
+        <td>{{ course.prerequisites}}</td>
+        <td>
+          <span [ngClass]="{'active': course.Status === 1, 'inactive': course.Status === 0}">
+            {{ course.Status === 1 ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td>
+          <div class="action-buttons">
+            <button (click)="updateCourse(course)" class="btn-update">Update</button>
+            <button (click)="routeToLectureManagement(course.course_id)"  class="btn-active" style="background-color: #1C768E;">Lectures</button>
+            <button *ngIf="course.Status === 1" (click)="changeStatus(course, 0)" class="btn-inactive">Set Inactive</button>
+            <button *ngIf="course.Status === 0" (click)="changeStatus(course, 1)" class="btn-active">Set Active</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

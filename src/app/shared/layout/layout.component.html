@@ -1,0 +1,176 @@
+<div class="navbar-container" [class.example-is-mobile]="mobileQuery.matches">
+
+  <!-- Top navbar -->
+  <mat-toolbar class="navbar" color="white">
+
+    <button mat-icon-button (click)="snav.toggle()">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <a class="navbar-brand" [routerLink]="['/']" matTooltip="Home">
+      <div fxFlex fxLayout="row" fxLayoutAlign="flex-start">
+        <!-- <img class="img-fluid" src="assets/images/star_logo.svg" >    -->
+
+        <div fxFlex fxLayout="row" fxLayoutAlign="center center">
+
+        </div>
+
+      </div>
+
+
+    </a>
+
+
+    <span class="navbar-spacer"></span>
+
+
+    <mat-menu #notificationMenu="matMenu" xPosition="before" yPosition="above" [overlapTrigger]="false">
+
+
+    </mat-menu>
+
+
+
+
+    <mat-menu #userMenu="matMenu" xPosition="before" yPosition="above" [overlapTrigger]="false">
+
+      <a mat-menu-item [routerLink]="['/account/profile']">
+        <mat-icon>person</mat-icon>
+        <span>Account</span>
+      </a>
+
+      <a mat-menu-item [routerLink]="['/auth/login']">
+        <mat-icon>exit_to_app</mat-icon>
+        <span>Log out</span>
+      </a>
+
+    </mat-menu>
+
+  </mat-toolbar>
+
+  <mat-sidenav-container class="navbar-sidenav-container">
+    <!-- Side nav -->
+
+
+    <mat-sidenav #snav [opened]="!mobileQuery.matches" [mode]="mobileQuery.matches ? 'over' : 'side'"
+      [fixedInViewport]="mobileQuery.matches" fixedTopGap="56" class="sidenav">
+      <div style="text-align: center; width: 100%; background-color: white;">
+        <br><img src="assets/images/star.png" style="width: 50%;"><br><br>
+
+      </div>
+
+      <mat-nav-list>
+        <!-- <h3 mat-subheader>Home</h3> -->
+
+        <a mat-list-item [routerLink]="['/dashboard']" routerLinkActive="active">
+          <!-- <mat-icon mat-list-icon></mat-icon> -->
+
+
+          <p mat-line style="color: white; font-weight: 1000;">
+            <img src="assets\images\Home_Icon.PNG" height="18px;">
+            HOME
+          </p>
+        </a>
+
+        <a mat-list-item [routerLink]="['/MyCourses']" routerLinkActive="active">
+          <!-- <mat-icon mat-list-icon>
+            queue
+          </mat-icon> -->
+          <p mat-line style="color: white; font-weight: 1000;">
+            <img src="assets\images\MYC.PNG" height="18px;">
+            MY COURSES
+          </p>
+        </a>
+
+        <!---------------------------------------------------------------->
+        <!-----------------------menu with drop down----------------------------------------->
+
+        <!-- <a mat-list-item>
+          <p mat-line style="color: white; font-weight: 1000;">
+            <img src="assets\images\Courses.PNG" height="15px;">&nbsp;&nbsp;
+            COURSES
+          </p>
+          <button mat-icon-button [matMenuTriggerFor]="transactionsMenu">
+            <mat-icon>arrow_drop_down</mat-icon>
+          </button>
+        </a> -->
+
+        <mat-menu #transactionsMenu="matMenu">
+          <a mat-menu-item [routerLink]="['/transactionHistory/stylemaster']" routerLinkActive="active">Style Master</a>
+          <a mat-menu-item [routerLink]="['/transactionHistory/customerhistory']" routerLinkActive="active">Customer
+            Master</a>
+        </mat-menu>
+
+
+        <a mat-list-item [routerLink]="['/admin/course-manage']" *ngIf="isAdmin">
+          <!-- <mat-icon mat-list-icon>person</mat-icon> -->
+          <p mat-line style="color: white; font-weight: 1000;">
+            <img src="assets\images\HR.PNG" height="15px;">&nbsp;
+            COURSE MANAGEMENT
+          </p>
+        </a>
+
+        <a mat-list-item [routerLink]="['/admincat']" *ngIf="isAdmin">
+          <!-- <mat-icon mat-list-icon>person</mat-icon> -->
+          <p mat-line style="color: white; font-weight: 1000;">
+            <img src="assets\images\HR.PNG" height="15px;">&nbsp;
+            CATEGORY MANAGEMENT
+          </p>
+        </a>
+
+        <a mat-list-item [routerLink]="['/adminApproval']" *ngIf="isAdmin">
+          <!-- <mat-icon mat-list-icon>person</mat-icon> -->
+          <p mat-line style="color: white; font-weight: 1000;">
+            <img src="assets\images\HR.PNG" height="15px;">&nbsp;
+            ADMIN APPROVAL
+          </p>
+        </a>
+
+        <a mat-list-item [routerLink]="['/userprofile']">
+          <!-- <mat-icon mat-list-icon>exit_to_app</mat-icon> -->
+          <p mat-line style="color: white; font-weight: 1000;">
+            <img src="assets\images\HR.PNG" height="15px;">&nbsp;&nbsp;USER PROFILE
+          </p>
+        </a> 
+         
+        <a mat-list-item [routerLink]="['/auth/login']">
+          <!-- <mat-icon mat-list-icon>exit_to_app</mat-icon> -->
+          <p mat-line style="color: white; font-weight: 1000;">
+            <img src="assets\images\FAQ.PNG" height="15px;">&nbsp;&nbsp;LOG OUT
+          </p>
+        </a>
+
+        <mat-divider></mat-divider>
+
+        <!-- <h3 mat-subheader>Resources</h3> -->
+
+        <!-- <a id="push-bottom" mat-list-item [routerLink]="['/about']" routerLinkActive="active">
+          <mat-icon mat-list-icon>
+            info_outline
+          </mat-icon>
+          <p mat-line> About </p>
+        </a> -->
+
+
+
+
+      </mat-nav-list>
+
+    </mat-sidenav>
+
+    <!-- Main content -->
+    <mat-sidenav-content class="sidenav-content">
+
+      <div class="progress-bar-container">
+        <mat-progress-bar color="accent" mode="indeterminate" *ngIf="spinnerService.visibility | async">
+        </mat-progress-bar>
+        <!-- <mat-spinner class="spinner" [diameter]="50" *ngIf="showSpinner"></mat-spinner> -->
+      </div>
+
+
+      <router-outlet></router-outlet>
+
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+
+</div>

@@ -1,0 +1,104 @@
+.custom-search-container {
+  position: relative;
+  width: 300px; 
+  margin: 0 auto;
+  margin-bottom: 20px;
+}
+
+.custom-search-box {
+  width: 100%;
+  padding: 10px;
+  padding-right: 0px;
+  border: 1px solid #2AA4D5;
+  border-radius: 25px;
+  outline: none;
+  font-size: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); 
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.custom-search-box:hover, .custom-search-box:focus {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); 
+  border-color: #1C768E; 
+}
+
+.custom-search-icon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: #2AA4D5; 
+  font-size: 18px; 
+  pointer-events: none; 
+}
+
+/* Category Title */
+.category-title {
+  font-family: Alexandria;
+  font-size: 20px;
+  font-weight: bold;
+  color: #1C768E;
+  margin-left: 20px;
+}
+
+/* Card Layout */
+.FlexContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.card-container {
+  width: 300px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+}
+
+.card-image {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 15px;
+  min-height: 115px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #1C768E;
+}
+
+.card-description {
+  font-size: 14px;
+  color: #666666;
+  margin-bottom: 10px;
+}
+
+.card-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #999999;
+}
+
+.card-info span {
+  margin-right: 10px;
+}

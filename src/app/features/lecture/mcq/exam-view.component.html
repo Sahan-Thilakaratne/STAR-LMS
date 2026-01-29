@@ -1,0 +1,83 @@
+<h2 mat-dialog-title>Exam</h2>
+
+<mat-dialog-content>
+    <!-- Loading indicator -->
+    <div *ngIf="isLoading" class="loading-container">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Loading MCQs...</p>
+    </div>
+
+    <!-- MCQ Content -->
+    <div *ngIf="!isLoading && mcqs.length > 0" class="mcq-container">
+        <div *ngFor="let mcq of mcqs; let i = index" class="mcq-item" [class.completed]="mcq.isSubmitted">
+            <div class="question-header">
+                <h3>Question {{i + 1}}</h3>
+                <mat-chip-list *ngIf="mcq.isSubmitted">
+                    <mat-chip color="primary" selected>Answered</mat-chip>
+                </mat-chip-list>
+            </div>
+
+            <p class="question-text"><strong>{{mcq.question}}</strong></p>
+
+            <mat-radio-group
+                    [(ngModel)]="mcq.selectedAnswerId"
+                    (change)="onAnswerSelect($event, mcq, i)"
+                    class="answer-group">
+                <mat-radio-button
+                        *ngFor="let answer of mcq.answers; let j = index"
+                        [value]="answer.answerId"
+                        [disabled]="mcq.isSubmitted"
+                        class="answer-option">
+                    {{answer.answerText}}
+                </mat-radio-button>
+            </mat-radio-group>
+
+            <div class="mcq-actions" *ngIf="!mcq.isSubmitted">
+                <button
+                        mat-raised-button
+                        color="primary"
+                        [disabled]="!mcq.selectedAnswerId"
+                        (click)="submitAnswer(mcq, i)">
+                    Submit Answer
+                </button>
+            </div>
+
+            <div class="answer-feedback" *ngIf="mcq.isSubmitted">
+                <div *ngFor="let answer of mcq.answers"
+                     [class]="getAnswerClass(answer, mcq.selectedAnswerId)">
+                    <mat-icon>{{getAnswerIcon(answer, mcq.selectedAnswerId)}}</mat-icon>
+                    {{answer.answerText}}
+                    <span *ngIf="answer.isCorrect" class="correct-label">(Correct Answer)</span>
+                </div>
+            </div>
+
+            <mat-divider *ngIf="i < mcqs.length - 1" class="mcq-divider"></mat-divider>
+        </div>
+    </div>
+
+    <!-- No MCQs found -->
+    <div *ngIf="!isLoading && mcqs.length === 0" class="no-mcqs">
+        <mat-icon class="no-data-icon">quiz</mat-icon>
+        <p>No MCQs found for this course.</p>
+        <button mat-button (click)="retryLoading()" color="primary">
+            <mat-icon>refresh</mat-icon>
+            Retry
+        </button>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+    <div class="progress-info" *ngIf="mcqs.length > 0">
+        <span>Progress: {{getCompletedCount()}}/{{mcqs.length}} answered</span>
+    </div>
+    <div class="action-buttons">
+        <button mat-button (click)="close()" color="warn">Close</button>
+        <button
+                mat-raised-button
+                color="primary"
+                *ngIf="mcqs.length > 0 && getCompletedCount() === mcqs.length"
+                (click)="showResults()">
+            View Results
+        </button>
+    </div>
+</mat-dialog-actions>

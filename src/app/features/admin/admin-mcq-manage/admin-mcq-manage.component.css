@@ -1,0 +1,32 @@
+.dialog-container {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    width: 100%;
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #ccc;
+}
+
+.form-scroll {
+    overflow-y: auto;
+    padding: 10px 0;
+    flex: 1;
+}
+
+.dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #ccc;
+}
+
+.full-width {
+    width: 100%;
+}

@@ -1,0 +1,34 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap" rel="stylesheet">
+
+<h1 style="text-align: center; color: #1C768E; font-family: Alexandria; font-weight: 400;">LEARNING MANAGEMENT SYSTEM</h1>
+<div class="custom-search-container">
+  <input 
+    type="text" 
+    class="custom-search-box" 
+    placeholder="     Search Course..." 
+    [(ngModel)]="searchQuery"
+  >
+  <span class="custom-search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+</div>
+
+<h2 class="category-title">{{ categoryName }}</h2>
+<section class="FlexContainer">
+  <div *ngFor="let card of filteredCards" class="card-container">
+    <div class="card" (click)="onCardClick(card.courseId)">
+      <img [src]="card.image" alt="{{ card.title }}" class="card-image" />
+      <div class="card-content">
+        <h3 class="card-title">{{ card.title }}</h3>
+        <p class="card-description">{{ card.description.length > 60 ? (card.description | slice:0:60) + '...' : card.description }}</p>
+        <div class="card-info">
+          <span class="card-lessons">{{ card.lectureCount }} lessons</span>
+          <span class="card-users">Enrolled users: {{ card.userCount }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

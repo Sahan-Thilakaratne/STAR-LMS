@@ -1,0 +1,136 @@
+<div class="register-container">
+    <form [formGroup]="createForm" class="register-form">
+      <h2 class="welcome-header">Sign In</h2>
+      <p class="create-text">Sign-In to your account</p>
+  
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+          <input
+            id="userNameInput"
+            matInput
+            placeholder="User Name"
+            formControlName="userName"
+            autocomplete="username"
+            type="text"
+          />
+          <mat-error *ngIf="createForm.controls['userName'].hasError('required')">
+            User Name is <strong>required</strong>
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+          <input
+            id="firstnameInput"
+            matInput
+            placeholder="First Name"
+            formControlName="firstName"
+            autocomplete="firstName"
+            type="text"
+          />
+          <mat-error *ngIf="createForm.controls['firstName'].hasError('required')">
+            First Name is <strong>required</strong>
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+          <input
+            id="lastnameInput"
+            matInput
+            placeholder="Last Name"
+            formControlName="lastName"
+            autocomplete="lastName"
+            type="text"
+          />
+          <mat-error *ngIf="createForm.controls['lastName'].hasError('required')">
+            Last Name is <strong>required</strong>
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+          <input
+            id="userIdInput"
+            matInput
+            placeholder="Email@star.lk"
+            formControlName="userId"
+            autocomplete="useremail"
+            type="text"
+          />
+          <mat-error *ngIf="createForm.controls['userId'].hasError('required')">
+            User email is <strong>required</strong>
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+          <input
+            id="epfInput"
+            matInput
+            placeholder="EPF Number"
+            formControlName="epf"
+            autocomplete="epf"
+            type="text"
+          />
+          <mat-error *ngIf="createForm.controls['epf'].hasError('required')">
+            EPF Number is <strong>required</strong>
+          </mat-error>
+        </mat-form-field>
+      </div>
+  
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+          <input
+            id="passwordInput"
+            matInput
+            placeholder="Password"
+            formControlName="password"
+            type="password"
+            autocomplete="current-password"
+          />
+          <mat-error *ngIf="createForm.controls['password'].hasError('required')">
+            Password is <strong>required</strong>
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+          <input
+            id="CPasswordInput"
+            matInput
+            placeholder="Confirm Password"
+            formControlName="Cpassword"
+            type="password"
+            autocomplete="current-password"
+          />
+          <mat-error *ngIf="createForm.controls['Cpassword'].hasError('required')">
+            Password is <strong>required</strong>
+          </mat-error>
+        </mat-form-field>
+      </div>
+  
+  
+      <div class="button-container">
+        <button
+          mat-raised-button
+          color="primary"
+          [disabled]="createForm.invalid || loading"
+          (click)="create()"
+          class="create-button"
+        >
+          Create
+        </button>
+      </div>
+
+      <div class="actions">
+        <a routerLink="/auth/login" class="login-link">already have account? <b>Log in</b></a>
+      </div>
+    </form>
+  </div>
+  

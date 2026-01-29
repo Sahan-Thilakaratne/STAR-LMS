@@ -1,0 +1,40 @@
+<div class="category-container">
+    <form [formGroup]="categoryForm" class="category-adding-form">
+        <h2 class="welcome-header">Edit Category</h2>
+
+        <!--category name-->
+        <div class="form-group">
+            <mat-form-field appearance="outline" class="full-width custom-mat-form-field">
+                <input id="categoryNameInput" matTooltip="Category Name" matInput placeholder="Category Name"
+                    formControlName="cateName" autocomplete="Category Name" type="text" />
+            </mat-form-field>
+        </div>
+
+        <!--previous image-->
+        <div class="upload-button" [class.preview]="previewUrl">
+            <img id="imagePreviewOld" class="img-prop" src="" />
+            <label for="imagePreviewOld">
+                Current Image
+            </label>
+        </div>
+
+        <!--upload image-->
+        <div class="upload-button" [class.preview]="previewUrl" (click)="triggerFileInput()">
+            <input type="file" id="imageUpload" accept="image/*" (change)="onImageSelected($event)"
+                formControlName="imageCate" hidden />
+            <label for="imageUpload">
+                {{ previewUrl ? 'Change Image' : 'Replace Image' }}
+            </label>
+            <img id="imagePreview" class="img-prop" src="" />
+
+        </div>
+
+        <!--add button-->
+        <div class="button-container">
+            <button mat-raised-button color="primary" [disabled]="categoryForm.invalid || loading"
+                (click)="updateCategory()" class="add-category-button">
+                Update category
+            </button>
+        </div>
+    </form>
+</div>
